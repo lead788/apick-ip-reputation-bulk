@@ -1,0 +1,118 @@
+{
+  "id": "apick-ip-reputation-bulk",
+  "bin": "ip-reputation-bulk",
+  "title": "IP 평판·위치 일괄 조회",
+  "description": "접속 로그의 IP 목록을 국가·통신사·VPN·중계접속·호스팅 여부로 분류해 이상 접속을 가려냅니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "ip"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/ip_intel",
+      "params": {
+        "ip": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "국가",
+      "path": [
+        "country.name"
+      ]
+    },
+    {
+      "name": "통신사",
+      "path": [
+        "isp"
+      ]
+    },
+    {
+      "name": "ASN",
+      "path": [
+        "asn.org"
+      ]
+    },
+    {
+      "name": "VPN",
+      "path": [
+        "privacy.is_vpn"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "중계접속",
+      "path": [
+        "privacy.is_proxy"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "토르",
+      "path": [
+        "privacy.is_tor"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "호스팅",
+      "path": [
+        "privacy.is_hosting"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "신뢰도",
+      "path": [
+        "confidence"
+      ],
+      "fmt": "num"
+    }
+  ],
+  "flags": [
+    {
+      "label": "익명화 의심",
+      "when": [
+        {
+          "col": "VPN",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    },
+    {
+      "label": "익명화 의심",
+      "when": [
+        {
+          "col": "중계접속",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    },
+    {
+      "label": "익명화 의심",
+      "when": [
+        {
+          "col": "토르",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "국가"
+    },
+    {
+      "type": "flagged",
+      "title": "익명화 의심"
+    }
+  ]
+}

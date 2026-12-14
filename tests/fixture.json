@@ -1,0 +1,55 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "8.8.4.4"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/ip_intel": {
+      "ip": "8.8.4.4",
+      "country": {
+        "code": "US",
+        "name": "United States"
+      },
+      "asn": {
+        "number": 15169,
+        "org": "Google LLC"
+      },
+      "isp": "Google",
+      "privacy": {
+        "is_tor": false,
+        "is_vpn": false,
+        "is_proxy": false,
+        "is_hosting": false
+      },
+      "confidence": 80,
+      "cost": 50
+    }
+  },
+  "expect": {
+    "국가": "United States",
+    "VPN": "N"
+  },
+  "expectedRows": [
+    {
+      "입력값": "8.8.4.4",
+      "국가": "United States",
+      "통신사": "Google",
+      "ASN": "Google LLC",
+      "VPN": "N",
+      "중계접속": "N",
+      "토르": "N",
+      "호스팅": "N",
+      "신뢰도": 80,
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/ip_intel"
+  ],
+  "expectedFirstParams": {
+    "ip": "8.8.4.4"
+  }
+}
